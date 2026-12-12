@@ -10,6 +10,7 @@ export default function AddBook({ refreshBooks }) {
   const [imageUrl, setImageUrl] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const navigate = useNavigate();
 
   async function handleSubmit(event) {
@@ -87,14 +88,15 @@ export default function AddBook({ refreshBooks }) {
           </div>
           <div className="field">
             <label htmlFor="image-url">Cover URL</label>
-            {imageUrl && <img src={imageUrl} width={90}></img>}
+            {imgError && <p>Couldn't load cover preview.</p>}
+            {imageUrl && <img src={imageUrl} width={90} onError={() => setImgError(true)}></img>}
             <textarea
               name="url"
               id="image-url"
               className="form-textarea"
               value={imageUrl}
               placeholder="Paste the URL here"
-              onChange={(event) => setImageUrl(event.target.value)}
+              onChange={(event) => {setImageUrl(event.target.value); setImgError(false)}}
             />
           </div>
           {error && <p className="feedback feedback-error">{error}</p>}
