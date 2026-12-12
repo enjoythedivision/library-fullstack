@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Favorites({
   favorites,
   favoritesError,
@@ -26,7 +28,7 @@ export default function Favorites({
               )}
 
               <div className="favorite-info">
-                <p><strong>{favorite.title}</strong></p>
+                <p><strong><Link to={`/books/${favorite.Id}`}>{favorite.title}</Link></strong></p>
                 <p className="page-note">{favorite.author}</p>
               </div>
 
