@@ -46,6 +46,16 @@ export default function Home({ books, booksError, user }) {
           ? "1 result"
           : `${filteredBooks.length} results`}
       </p>
+      {(normalizedSearchTerm || availabilityFilter !== "all") && (
+        <button
+          onClick={() => {
+            setAvailabilityFilter("all");
+            setSearchTerm("");
+          }}
+        >
+          Clear filters
+        </button>
+      )}
       {booksError && books.length === 0 ? (
         <p className="empty-state page-note">Books couldn't load.</p>
       ) : filteredBooks.length === 0 ? (
