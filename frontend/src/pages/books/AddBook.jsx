@@ -94,7 +94,7 @@ export default function AddBook({ refreshBooks }) {
           </div>
           {error && <p className="feedback feedback-error">{error}</p>}
           <div className="form-actions">
-            <button className="button button-primary" disabled={isSubmitting}>
+            <button className="button button-primary" disabled={isSubmitting || title === "" || author === ""}>
               Add book
             </button>
             <Link className="button button-secondary" to="/">
