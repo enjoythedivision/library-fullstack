@@ -28,7 +28,7 @@ export default function Favorites({
               )}
 
               <div className="favorite-info">
-                <p><strong><Link to={`/books/${favorite.Id}`}>{favorite.title}</Link></strong></p>
+                <p><strong><Link to={`/books/${favorite.id}`}>{favorite.title}</Link></strong></p>
                 <p className="page-note">{favorite.author}</p>
               </div>
 
