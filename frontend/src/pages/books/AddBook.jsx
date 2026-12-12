@@ -87,6 +87,7 @@ export default function AddBook({ refreshBooks }) {
           </div>
           <div className="field">
             <label htmlFor="image-url">Cover URL</label>
+            {imageUrl && <img src={imageUrl} width={90}></img>}
             <textarea
               name="url"
               id="image-url"
