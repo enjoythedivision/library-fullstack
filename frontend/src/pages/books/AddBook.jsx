@@ -50,6 +50,7 @@ export default function AddBook({ refreshBooks }) {
               className="form-input"
               value={title}
               placeholder="Book title"
+              maxLength={150}
               onChange={(event) => setTitle(event.target.value)}
               required
             />
@@ -64,6 +65,7 @@ export default function AddBook({ refreshBooks }) {
               className="form-input"
               value={author}
               placeholder="Author's name"
+              maxLength={150}
               onChange={(event) => setAuthor(event.target.value)}
               required
             />
@@ -78,6 +80,7 @@ export default function AddBook({ refreshBooks }) {
               className="form-textarea"
               value={description}
               placeholder="Book description"
+              maxLength={5000}
               onChange={(event) => setDescription(event.target.value)}
             />
           </div>
