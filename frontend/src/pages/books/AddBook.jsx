@@ -23,7 +23,7 @@ export default function AddBook({ refreshBooks }) {
         title: title.trim(),
         author: author.trim(),
         description,
-        imageUrl
+        imageUrl,
       });
 
       await refreshBooks();
@@ -83,6 +83,7 @@ export default function AddBook({ refreshBooks }) {
               maxLength={5000}
               onChange={(event) => setDescription(event.target.value)}
             />
+            <p className="field-hint">{description.length} / 5000 characters</p>
           </div>
           <div className="field">
             <label htmlFor="image-url">Cover URL</label>
@@ -97,7 +98,10 @@ export default function AddBook({ refreshBooks }) {
           </div>
           {error && <p className="feedback feedback-error">{error}</p>}
           <div className="form-actions">
-            <button className="button button-primary" disabled={isSubmitting || title === "" || author === ""}>
+            <button
+              className="button button-primary"
+              disabled={isSubmitting || title === "" || author === ""}
+            >
               Add book
             </button>
             <Link className="button button-secondary" to="/">
