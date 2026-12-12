@@ -18,7 +18,7 @@ export default function Home({ books, booksError, user }) {
       (availabilityFilter === "borrowed" && book.borrowedByUserId);
 
     return searchMatch && availabilityMatch;
-  });
+  }).sort((a, b) => a.title.localeCompare(b.title));;
 
   return (
     <section>
