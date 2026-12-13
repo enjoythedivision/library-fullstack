@@ -1,10 +1,26 @@
 import { Link } from "react-router-dom";
+import { getFavoritesCount } from "../../services/favoritesApi";
+import { useEffect } from "react";
 
 export default function Favorites({
   favorites,
   favoritesError,
   handleRemoveFavorite,
 }) {
+
+async function handleCheckCount() {
+  try {
+    const data = await getFavoritesCount();
+    console.log(data.count);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+useEffect(() => {
+  handleCheckCount();
+}, [])
+
   return (
     <section className="favorites-page">
       <h1>My favorites</h1>
