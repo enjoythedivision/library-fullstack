@@ -1,21 +1,19 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import {
   getFavorites,
   addFavorite,
   removeFavorite,
 } from "./services/favoritesApi";
 import Header from "./components/Header";
+import Notifications from "./components/Notifications";
 import AppRoutes from "./routes/AppRoutes";
 import { getBooks, borrowBook, returnBook } from "./services/booksApi";
 import { getCurrentUser, getAdminStatus } from "./services/authApi";
-import * as signalR from "@microsoft/signalr";
-import { API_URL } from "./services/apiConfig";
 
 function App() {
   const [user, setUser] = useState(undefined);
-  const [notification, setNotification] = useState(null);
   const [books, setBooks] = useState([]);
   const [booksError, setBooksError] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
@@ -120,64 +118,11 @@ function App() {
     }
   }, [user]);
 
-  useEffect(() => {
-    if (!notification) return;
-    const timer = setTimeout(() => {
-      setNotification(null);
-    }, 10000);
-
-    return () => clearTimeout(timer);
-  }, [notification]);
-
-  useEffect(() => {
-    if (!user) return;
-
-    const connection = new signalR.HubConnectionBuilder()
-      .withUrl(`${API_URL}/Notifications`)
-      .withAutomaticReconnect([0, 0, 10000])
-      .build();
-
-    async function start() {
-      try {
-        await connection.start();
-        console.log("SignalR Connected.");
-      } catch (err) {
-        console.log(err);
-      }
-    }
-    function handleBookAvailable(book) {
-      setNotification(
-        <>
-          Your favorite book{" "}
-          <Link to={`/books/${book.bookId}`}>{book.title}</Link> is available.
-        </>,
-      );
-    }
-
-    connection.on("BookAvailable", handleBookAvailable);
-
-    start();
-    return () => {
-      connection.stop().catch(console.error);
-    };
-  }, [user]);
-
   return (
     <div>
       <Header user={user} isAdmin={isAdmin} />
 
-      {notification && (
-        <div className="notification-toast" role="status">
-          <p>{notification}</p>
-          <button
-            type="button"
-            aria-label="Close notification"
-            onClick={() => setNotification(null)}
-          >
-            ×
-          </button>
-        </div>
-      )}
+      <Notifications user={user} />
 
       <AnimatePresence mode="wait">
         <motion.main
