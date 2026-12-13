@@ -7,19 +7,20 @@ export default function Favorites({
   favoritesError,
   handleRemoveFavorite,
 }) {
-
-async function handleCheckCount() {
-  try {
-    const data = await getFavoritesCount();
-    console.log(data.count);
-  } catch (error) {
-    console.error(error);
+  
+  //temporarily display favorites count in console:
+  async function handleCheckCount() {
+    try {
+      const data = await getFavoritesCount();
+      console.log(data.count);
+    } catch (error) {
+      console.error(error);
+    }
   }
-}
 
-useEffect(() => {
-  handleCheckCount();
-}, [])
+  useEffect(() => {
+    handleCheckCount();
+  }, []);
 
   return (
     <section className="favorites-page">
@@ -44,7 +45,11 @@ useEffect(() => {
               )}
 
               <div className="favorite-info">
-                <p><strong><Link to={`/books/${favorite.id}`}>{favorite.title}</Link></strong></p>
+                <p>
+                  <strong>
+                    <Link to={`/books/${favorite.id}`}>{favorite.title}</Link>
+                  </strong>
+                </p>
                 <p className="page-note">{favorite.author}</p>
               </div>
 
