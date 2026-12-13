@@ -35,7 +35,15 @@ export default function Notifications({ user }) {
       setNotification(
         <>
           Your favorite book{" "}
-          <Link to={`/books/${book.bookId}`}>{book.title}</Link> is available.
+          <Link
+            to={`/books/${book.bookId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setNotification(null)}
+          >
+            {book.title}
+          </Link>{" "}
+          is available.
         </>,
       );
     }
