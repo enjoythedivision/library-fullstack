@@ -145,16 +145,16 @@ function App() {
         console.log(err);
       }
     }
-
-    connection.on("BookAvailable", (book) => {
+    function handleBookAvailable(book) {
       setNotification(
         <>
           Your favorite book{" "}
-          <Link to={`/books/${book.bookId}`}>{book.title}</Link> is available
-          again.
+          <Link to={`/books/${book.bookId}`}>{book.title}</Link> is available.
         </>,
       );
-    });
+    }
+
+    connection.on("BookAvailable", handleBookAvailable);
 
     start();
     return () => {
