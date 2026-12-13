@@ -33,6 +33,7 @@ public class FavoritesController : ControllerBase
         var favoriteBooks = await _context.Favorites
             .Where(favorite => favorite.UserId == currentUser.Id)
             .Select(favorite => favorite.Book)
+            .OrderBy(book => book.Title)
             .ToListAsync();
 
         return favoriteBooks;
