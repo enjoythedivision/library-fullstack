@@ -34,4 +34,16 @@ async function removeFavorite(bookId) {
   }
 }
 
-export { getFavorites, addFavorite, removeFavorite };
+async function getFavoritesCount() {
+  const response = await fetch(`${API_URL}/api/Favorites/count`, {
+    credentials: "include",
+  })
+
+  if (!response.ok) {
+    throw new Error("Failed to count favorites.");
+  }  
+
+  return response.json();
+}
+
+export { getFavorites, addFavorite, removeFavorite, getFavoritesCount };
