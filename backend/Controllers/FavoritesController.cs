@@ -81,10 +81,7 @@ public class FavoritesController : ControllerBase
     {
         var currentUser = await _userManager.GetUserAsync(User);
 
-        if (currentUser is null)
-        {
-            return Unauthorized();
-        }
+        if (currentUser is null) return Unauthorized();
 
         var favorite = await _context.Favorites
             .FirstOrDefaultAsync(favorite =>
@@ -100,5 +97,17 @@ public class FavoritesController : ControllerBase
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+
+    [HttpGet("count")]
+    public async Task<IActionResult> Count()
+    {
+        var currentUser = await _userManager.GetUserAsync(User);
+        if (currentUser is null) return Unauthorized();
+
+        var count = await _context.Favorites
+            .CountAsync(favorite => favorite.UserId == currentUser.Id);
+
+        return Ok(new { count });
     }
 }
