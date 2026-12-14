@@ -30,10 +30,6 @@ function App() {
     } catch {
       setBooksError("We couldn't refresh the collection. Please try again.");
     }
-
-    if (user) {
-      await refreshFavorites();
-    }
   }
 
   async function handleBorrow(bookId) {
@@ -147,6 +143,7 @@ function App() {
             handleBorrow={handleBorrow}
             handleReturn={handleReturn}
             refreshBooks={refreshBooks}
+            refreshFavorites={refreshFavorites}
             fetchCurrentUser={fetchCurrentUser}
             setUser={setUser}
             setFavorites={setFavorites}

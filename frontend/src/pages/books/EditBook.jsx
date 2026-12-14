@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import "./BookForm.css";
 import { editBook } from "../../services/booksApi";
 
-export default function EditBook({ books, booksError, refreshBooks }) {
+export default function EditBook({ books, booksError, refreshBooks, refreshFavorites }) {
   const { id } = useParams();
   const bookToEdit = books.find((book) => book.id === Number(id));
 
@@ -21,10 +21,10 @@ export default function EditBook({ books, booksError, refreshBooks }) {
     );
   }
 
-  return <EditBookForm key={bookToEdit.id} book={bookToEdit} refreshBooks={refreshBooks} />;
+  return <EditBookForm key={bookToEdit.id} book={bookToEdit} refreshBooks={refreshBooks} refreshFavorites={refreshFavorites} />;
 }
 
-function EditBookForm({ book, refreshBooks }) {
+function EditBookForm({ book, refreshBooks, refreshFavorites }) {
   const navigate = useNavigate();
   const [title, setTitle] = useState(book.title);
   const [author, setAuthor] = useState(book.author);
@@ -47,6 +47,7 @@ function EditBookForm({ book, refreshBooks }) {
       });
 
       await refreshBooks();
+      await refreshFavorites();
       navigate(`/books/${book.id}`);
     } catch (error) {
       setError(error.message);

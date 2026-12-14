@@ -22,6 +22,7 @@ export default function AppRoutes({
   handleBorrow,
   handleReturn,
   refreshBooks,
+  refreshFavorites,
   fetchCurrentUser,
   setUser,
   setFavorites,
@@ -66,6 +67,7 @@ export default function AppRoutes({
             books={books}
             booksError={booksError}
             refreshBooks={refreshBooks}
+            refreshFavorites={refreshFavorites}
           />
         }
       />
@@ -76,6 +78,7 @@ export default function AppRoutes({
             books={books}
             booksError={booksError}
             refreshBooks={refreshBooks}
+            refreshFavorites={refreshFavorites}
           />
         }
       />
