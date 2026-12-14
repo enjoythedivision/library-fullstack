@@ -14,7 +14,6 @@ export default function AppRoutes({
   favorites,
   handleAddFavorite,
   handleRemoveFavorite,
-  location,
   books,
   booksError,
   user,
@@ -28,7 +27,7 @@ export default function AppRoutes({
   setFavorites,
 }) {
   return (
-    <Routes location={location}>
+    <Routes>
       <Route
         path="/"
         element={

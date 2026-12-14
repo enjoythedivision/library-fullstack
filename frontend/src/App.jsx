@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { useLocation } from "react-router-dom";
 import {
   getFavorites,
   addFavorite,
@@ -19,8 +17,6 @@ function App() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [favorites, setFavorites] = useState([]);
   const [favoritesError, setFavoritesError] = useState("");
-  const location = useLocation();
-  const reducedMotion = useReducedMotion();
 
   async function refreshBooks() {
     setBooksError("");
@@ -120,36 +116,25 @@ function App() {
 
       <Notifications user={user} />
 
-      <AnimatePresence mode="wait">
-        <motion.main
-          id="main-content"
-          tabIndex={-1}
-          key={location.pathname}
-          initial={reducedMotion ? false : { opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-          transition={{ duration: reducedMotion ? 0 : 0.35 }}
-        >
-          <AppRoutes
-            favoritesError={favoritesError}
-            favorites={favorites}
-            handleAddFavorite={handleAddFavorite}
-            handleRemoveFavorite={handleRemoveFavorite}
-            location={location}
-            books={books}
-            booksError={booksError}
-            user={user}
-            isAdmin={isAdmin}
-            handleBorrow={handleBorrow}
-            handleReturn={handleReturn}
-            refreshBooks={refreshBooks}
-            refreshFavorites={refreshFavorites}
-            fetchCurrentUser={fetchCurrentUser}
-            setUser={setUser}
-            setFavorites={setFavorites}
-          />
-        </motion.main>
-      </AnimatePresence>
+      <main id="main-content" tabIndex={-1}>
+        <AppRoutes
+          favoritesError={favoritesError}
+          favorites={favorites}
+          handleAddFavorite={handleAddFavorite}
+          handleRemoveFavorite={handleRemoveFavorite}
+          books={books}
+          booksError={booksError}
+          user={user}
+          isAdmin={isAdmin}
+          handleBorrow={handleBorrow}
+          handleReturn={handleReturn}
+          refreshBooks={refreshBooks}
+          refreshFavorites={refreshFavorites}
+          fetchCurrentUser={fetchCurrentUser}
+          setUser={setUser}
+          setFavorites={setFavorites}
+        />
+      </main>
     </div>
   );
 }
