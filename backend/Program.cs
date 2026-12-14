@@ -65,6 +65,9 @@ using (var scope = app.Services.CreateScope())
 
 app.UseCors("ReactPolicy");
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -104,5 +107,7 @@ app.MapControllers();
 app.MapIdentityApi<IdentityUser>();
 
 app.MapHub<NotificationsHub>("/Notifications");
+
+app.MapFallbackToFile("index.html");
 
 app.Run();

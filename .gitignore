@@ -2,6 +2,7 @@
 node_modules/
 dist/
 dist-ssr/
+backend/wwwroot/
 
 # React
 *.local

@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/bin
+**/obj
+**/dist
+backend/wwwroot
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/.env
+**/.env.*
+.neon
+.agents
+.codex
+docs
+**/*.log
+**/.DS_Store
