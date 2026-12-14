@@ -68,6 +68,7 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
               name="title"
               className="form-input"
               value={title}
+              maxLength={150}
               onChange={(event) => setTitle(event.target.value)}
               required
             />
@@ -79,6 +80,7 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
               name="author"
               className="form-input"
               value={author}
+              maxLength={150}
               onChange={(event) => setAuthor(event.target.value)}
               required
             />
@@ -90,6 +92,7 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
               name="description"
               className="form-textarea"
               value={description}
+              maxLength={5000}
               onChange={(event) => setDescription(event.target.value)}
             />
           </div>
