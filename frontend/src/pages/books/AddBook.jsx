@@ -103,7 +103,7 @@ export default function AddBook({ refreshBooks }) {
           <div className="form-actions">
             <button
               className="button button-primary"
-              disabled={isSubmitting || title === "" || author === ""}
+              disabled={isSubmitting || title.trim() === "" || author.trim() === ""}
             >
               Add book
             </button>

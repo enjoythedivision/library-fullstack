@@ -95,10 +95,14 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
               maxLength={5000}
               onChange={(event) => setDescription(event.target.value)}
             />
+            <p className="field-hint">{description.length} / 5000 characters</p>
           </div>
           {error && <p className="feedback feedback-error">{error}</p>}
           <div className="form-actions">
-            <button className="button button-primary" disabled={isSubmitting}>
+            <button
+              className="button button-primary"
+              disabled={isSubmitting || title.trim() === "" || author.trim() === ""}
+            >
               Save changes
             </button>
             <Link className="button button-secondary" to={`/books/${book.id}`}>Cancel</Link>
