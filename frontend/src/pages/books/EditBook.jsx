@@ -3,7 +3,12 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import "./BookForm.css";
 import { editBook } from "../../services/booksApi";
 
-export default function EditBook({ books, booksError, refreshBooks, refreshFavorites }) {
+export default function EditBook({
+  books,
+  booksError,
+  refreshBooks,
+  refreshFavorites,
+}) {
   const { id } = useParams();
   const bookToEdit = books.find((book) => book.id === Number(id));
 
@@ -15,13 +20,22 @@ export default function EditBook({ books, booksError, refreshBooks, refreshFavor
       <div className="form-page">
         <div className="form-card">
           <h1 className="form-title">Book not found.</h1>
-          <Link className="button button-secondary" to="/">Back to books</Link>
+          <Link className="button button-secondary" to="/">
+            Back to books
+          </Link>
         </div>
       </div>
     );
   }
 
-  return <EditBookForm key={bookToEdit.id} book={bookToEdit} refreshBooks={refreshBooks} refreshFavorites={refreshFavorites} />;
+  return (
+    <EditBookForm
+      key={bookToEdit.id}
+      book={bookToEdit}
+      refreshBooks={refreshBooks}
+      refreshFavorites={refreshFavorites}
+    />
+  );
 }
 
 function EditBookForm({ book, refreshBooks, refreshFavorites }) {
@@ -31,6 +45,8 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
   const [description, setDescription] = useState(book.description ?? "");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  const [imageUrl, setImageUrl] = useState(book.imageUrl ?? "");
 
   async function handleEdit(event) {
     event.preventDefault();
@@ -44,6 +60,7 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
         title: title.trim(),
         author: author.trim(),
         description,
+        imageUrl,
       });
 
       await refreshBooks();
@@ -62,7 +79,9 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
         <h1 className="form-title">Edit book details</h1>
         <form className="form-fields" onSubmit={handleEdit}>
           <div className="field">
-            <label className="field-label" htmlFor="edit-title">Title</label>
+            <label className="field-label" htmlFor="edit-title">
+              Title
+            </label>
             <input
               id="edit-title"
               name="title"
@@ -74,7 +93,9 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
             />
           </div>
           <div className="field">
-            <label className="field-label" htmlFor="edit-author">Author</label>
+            <label className="field-label" htmlFor="edit-author">
+              Author
+            </label>
             <input
               id="edit-author"
               name="author"
@@ -86,7 +107,9 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
             />
           </div>
           <div className="field">
-            <label className="field-label" htmlFor="edit-description">Description <span className="field-optional">(optional)</span></label>
+            <label className="field-label" htmlFor="edit-description">
+              Description <span className="field-optional">(optional)</span>
+            </label>
             <textarea
               id="edit-description"
               name="description"
@@ -97,15 +120,41 @@ function EditBookForm({ book, refreshBooks, refreshFavorites }) {
             />
             <p className="field-hint">{description.length} / 5000 characters</p>
           </div>
+          <div className="field">
+            <label htmlFor="image-url">Cover URL</label>
+            {imgError && <p>Couldn't load cover preview.</p>}
+            {imageUrl && (
+              <img
+                src={imageUrl}
+                width={90}
+                onError={() => setImgError(true)}
+              ></img>
+            )}
+            <textarea
+              name="url"
+              id="image-url"
+              className="form-textarea"
+              value={imageUrl}
+              placeholder="Paste the URL here"
+              onChange={(event) => {
+                setImageUrl(event.target.value);
+                setImgError(false);
+              }}
+            />
+          </div>
           {error && <p className="feedback feedback-error">{error}</p>}
           <div className="form-actions">
             <button
               className="button button-primary"
-              disabled={isSubmitting || title.trim() === "" || author.trim() === ""}
+              disabled={
+                isSubmitting || title.trim() === "" || author.trim() === ""
+              }
             >
               Save changes
             </button>
-            <Link className="button button-secondary" to={`/books/${book.id}`}>Cancel</Link>
+            <Link className="button button-secondary" to={`/books/${book.id}`}>
+              Cancel
+            </Link>
           </div>
         </form>
       </div>
