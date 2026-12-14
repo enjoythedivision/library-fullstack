@@ -44,11 +44,6 @@
   text-align: center;
 }
 
-.book-availability {
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
 .book-details-info > h1 {
   margin: 0 0 0.65rem;
   font-size: clamp(2rem, 3vw, 2.8rem);

@@ -96,7 +96,16 @@ export default function AppRoutes({
           )
         }
       />
-      <Route path="/my-library" element={<BorrowedByMe books={books} handleReturn={handleReturn}/>}></Route>
+      <Route
+        path="/my-library"
+        element={
+          user === undefined ? null : user ? (
+            <BorrowedByMe books={books} handleReturn={handleReturn} />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
       <Route
         path="/login"
         element={

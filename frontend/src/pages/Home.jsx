@@ -41,21 +41,24 @@ export default function Home({ books, booksError, user }) {
         availabilityFilter={availabilityFilter}
         setAvailabilityFilter={setAvailabilityFilter}
       />
-      <p className="page-note">
-        {filteredBooks.length === 1
-          ? "1 result"
-          : `${filteredBooks.length} results`}
-      </p>
-      {(normalizedSearchTerm || availabilityFilter !== "all") && (
-        <button
-          onClick={() => {
-            setAvailabilityFilter("all");
-            setSearchTerm("");
-          }}
-        >
-          Clear filters
-        </button>
-      )}
+      <div className="catalog-results">
+        <p className="page-note">
+          {filteredBooks.length === 1
+            ? "1 result"
+            : `${filteredBooks.length} results`}
+        </p>
+        {(normalizedSearchTerm || availabilityFilter !== "all") && (
+          <button
+            className="button button-secondary"
+            onClick={() => {
+              setAvailabilityFilter("all");
+              setSearchTerm("");
+            }}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
       {booksError && books.length === 0 ? (
         <p className="empty-state page-note">Books couldn't load.</p>
       ) : filteredBooks.length === 0 ? (

@@ -42,11 +42,7 @@ export default function BookDetails({
   const isFavorite = favorites.some((f) => f.id === book.id);
   const isBorrowed = Boolean(book.borrowedByUserId);
   const isBorrowedByMe = Boolean(user && book.isBorrowedByMe);
-  const statusText = isBorrowedByMe
-    ? "Borrowed by you"
-    : isBorrowed
-      ? "Borrowed"
-      : "Available";
+
   const showCover = book.imageUrl && book.imageUrl !== failedImageUrl;
 
   async function handleLoanAction(action) {
@@ -92,7 +88,6 @@ export default function BookDetails({
         <div className="book-details-info">
           <h1>{book.title}</h1>
           <p className="book-details-author">by {book.author}</p>
-          <p className="book-availability">{statusText}</p>
 
           <div className="book-details-loan">
             <div className="book-details-actions">
