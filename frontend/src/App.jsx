@@ -19,10 +19,10 @@ function App() {
   const [favoritesError, setFavoritesError] = useState("");
 
   async function refreshBooks() {
-    setBooksError("");
-
     try {
-      setBooks(await getBooks());
+      const updatedBooks = await getBooks();
+      setBooks(updatedBooks);
+      setBooksError("");
     } catch {
       setBooksError("We couldn't refresh the collection. Please try again.");
     }
@@ -116,7 +116,7 @@ function App() {
 
       <Notifications user={user} />
 
-      <main id="main-content" tabIndex={-1}>
+      <main>
         <AppRoutes
           favoritesError={favoritesError}
           favorites={favorites}

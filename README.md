@@ -5,12 +5,19 @@ PostgreSQL on Neon. Users can browse books, manage their loans and favorites, an
 real-time availability notifications through SignalR. Admins can manage the
 book collection.
 
+## Live demo
+
+[Open Library](https://library-fullstack-5l38.onrender.com)
+
+Frontend and API are hosted together on Render; PostgreSQL is hosted on Neon.
+
 ## Features
 
 - Register, sign in, and sign out using ASP.NET Core Identity and authentication cookies.
 - Browse books, search by title or author, and filter by availability.
 - View book descriptions, cover images, and borrowing status.
 - Borrow available books and return only books borrowed by your own account.
+- View your current borrowed books and return them from the My loans page.
 - Add and remove personal favorites, with a dedicated favorites page.
 - Receive a dismissible SignalR toast when a favorite book is returned. The book
   title links to its details page.
@@ -111,7 +118,7 @@ are archived under `backend/Migrations/SqliteArchive` (excluded from compilation
 They are not used by the PostgreSQL app. Identity stores password hashes rather
 than plaintext passwords.
 
-## Local test accounts
+## Demo accounts
 
 ### Admin
 
@@ -121,25 +128,27 @@ This account is already assigned the `Admin` role in the migrated Library Neon d
 | --- | --- |
 | localadmin@example.com | LibraryAdmin2026! |
 
-Open [Login](http://localhost:5173/login) to test adding, editing, and deleting
+Open [Login](https://library-fullstack-5l38.onrender.com/login) to test adding, editing, and deleting
 books. The account is not recreated at startup. Registering the same email in
 a fresh database does not grant Admin privileges.
 
-These are public local-demo credentials; use a different account and password
-for any public deployment.
+These are shared demo accounts. Use them only for testing this application.
 
 ### Readers
 
-Register these sample accounts at [Register](http://localhost:5173/register)
-if they do not already exist in your local database:
+The following reader accounts exist in the migrated Library database:
 
 | Account | Email | Password |
 | --- | --- | --- |
 | Reader 1 | reader1@example.com | LibraryTest1! |
 | Reader 2 | reader2@example.com | LibraryTest2! |
 
-New registrations are regular users. Each separate database is independent;
-registration on one machine does not create an account on another.
+Reader 1 (`reader1@example.com`) has all current books in favorites to make
+SignalR notifications easy to test. Keep this account signed in in one browser
+and return a book from another account in a separate browser or private window.
+
+New registrations are regular users. Local and deployed apps share accounts
+when they connect to the same database; separate databases have separate data.
 
 ## SignalR notifications
 
