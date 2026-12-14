@@ -8,6 +8,7 @@ import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 import Logout from "../pages/auth/Logout";
 import Favorites from "../pages/books/Favorites";
+import BorrowedByMe from "../pages/books/BorrowedByMe";
 
 export default function AppRoutes({
   favoritesError,
@@ -95,6 +96,7 @@ export default function AppRoutes({
           )
         }
       />
+      <Route path="/my-library" element={<BorrowedByMe books={books} handleReturn={handleReturn}/>}></Route>
       <Route
         path="/login"
         element={

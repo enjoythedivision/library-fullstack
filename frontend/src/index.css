@@ -78,11 +78,13 @@ main {
   padding: 0 var(--page-gutter) 4rem;
 }
 
-.favorites-page {
+.favorites-page,
+.loans-page {
   padding-top: 2rem;
 }
 
-.favorite-row {
+.favorite-row,
+.loan-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -91,13 +93,15 @@ main {
   border-bottom: 1px solid var(--color-border);
 }
 
-.favorite-row img {
+.favorite-row img,
+.loan-row img {
   width: 60px;
   height: 90px;
   object-fit: contain;
 }
 
-.favorite-info {
+.favorite-info,
+.loan-info {
   flex: 1 1 150px;
   overflow-wrap: anywhere;
 }
