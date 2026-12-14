@@ -1,7 +1,7 @@
 # Library
 
 A full-stack library management application built with React, ASP.NET Core, and
-SQLite. Users can browse books, manage their loans and favorites, and receive
+PostgreSQL on Neon. Users can browse books, manage their loans and favorites, and receive
 real-time availability notifications through SignalR. Admins can manage the
 book collection.
 
@@ -34,9 +34,9 @@ book collection.
 | Area | Stack |
 | --- | --- |
 | Frontend | React 19, Vite 8, JavaScript, React Router |
-| UI | CSS, Motion, Lucide icons |
+| UI | CSS, Lucide icons |
 | Backend | ASP.NET Core Web API on .NET 10, ASP.NET Core Identity |
-| Data | Entity Framework Core 10, SQLite |
+| Data | Entity Framework Core 10, Npgsql, PostgreSQL on Neon |
 | Real-time events | ASP.NET Core SignalR and the `@microsoft/signalr` JavaScript client |
 
 ## Run locally
@@ -52,6 +52,14 @@ From the repository root:
 ```sh
 npm install
 npm --prefix frontend install
+```
+
+Link your own Neon project, then pull its environment variables into `.env.local`:
+
+```sh
+npx neon@latest link
+npx neon@latest env pull
+npm run db:update
 npm run dev
 ```
 
@@ -73,32 +81,41 @@ origin. The frontend API address is configured in
 
 ## Database
 
-The repository includes `backend/library.db` with the current local data.
-Registration, loans, favorites, and role assignments persist in that database.
-Identity stores password hashes rather than plaintext passwords. SQLite's
-`*.db-shm` and `*.db-wal` temporary files are ignored by Git.
+The API uses PostgreSQL on Neon through the Npgsql EF Core provider. Neon CLI
+writes `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct) into the
+ignored root `.env.local`. Never commit these credentials or put them in a
+frontend `VITE_` variable. See `.env.example` for the expected variable names.
 
-To apply migrations, install the EF Core 10 CLI if you do not already have it:
+`npm run dev:backend` loads `.env.local` before starting ASP.NET Core.
+The API also accepts `ConnectionStrings__LibraryConnection` in Npgsql key/value
+format when `DATABASE_URL` is absent, for hosting environments that provide it.
+
+To apply migrations, install the EF Core 10 CLI if needed and run:
 
 ```sh
 dotnet tool install --global dotnet-ef --version '10.*'
+npm run db:update
 ```
 
-Then, from `backend`:
+The migration command uses the direct connection; normal API traffic uses the
+pooled connection. `neon deploy` provisions the declared Neon services; it does
+not host this React frontend or ASP.NET Core API, or apply EF migrations.
 
-```sh
-dotnet ef database update
-```
+The existing local dataset was copied to the linked Library Neon project:
+15 books, 3 users, 11 favorites, and the Admin role assignment. Existing password
+hashes and loan assignments were preserved. Other Neon projects start empty;
+app startup creates the Admin role but does not assign it to a user.
 
-A fresh database does not automatically receive the supplied books or Admin
-account. The application creates the `Admin` role at startup, but assigning
-that role to a user is a separate step.
+`backend/library.db` remains the legacy SQLite copy, and its original migrations
+are archived under `backend/Migrations/SqliteArchive` (excluded from compilation).
+They are not used by the PostgreSQL app. Identity stores password hashes rather
+than plaintext passwords.
 
 ## Local test accounts
 
 ### Admin
 
-This account is already assigned the `Admin` role in the supplied database:
+This account is already assigned the `Admin` role in the migrated Library Neon database:
 
 | Email | Password |
 | --- | --- |
@@ -121,7 +138,7 @@ if they do not already exist in your local database:
 | Reader 1 | reader1@example.com | LibraryTest1! |
 | Reader 2 | reader2@example.com | LibraryTest2! |
 
-New registrations are regular users. Each developer's database is independent;
+New registrations are regular users. Each separate database is independent;
 registration on one machine does not create an account on another.
 
 ## SignalR notifications
@@ -179,12 +196,12 @@ backend/
   Models/            Book and Favorite entities
   Program.cs         Services, Identity, CORS, and endpoint configuration
 frontend/src/
-  components/        Header, book cards, grid, and search controls
+  components/        Header, SignalR notifications, book cards, grid, search
   pages/auth/        Login, registration, and logout
   pages/books/       Book details, management forms, and favorites
   routes/            Route definitions and authentication redirects
   services/          HTTP requests and shared API address
-  App.jsx            Shared state, handlers, and SignalR connection
+  App.jsx            Shared state and handlers
   index.css          Shared styles, favorites layout, and notification toast
 ```
 
@@ -196,9 +213,8 @@ are in `index.css`.
 From the repository root:
 
 ```sh
-npm --prefix frontend run build
+npm run build
 npm --prefix frontend run lint
-dotnet build backend/LibraryApi.csproj
 ```
 
 The project currently has existing React effect lint findings in `App.jsx`.
