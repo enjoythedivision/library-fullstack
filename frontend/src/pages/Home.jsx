@@ -7,6 +7,7 @@ export default function Home({ books, booksError, user }) {
   const [availabilityFilter, setAvailabilityFilter] = useState("all");
 
   const normalizedSearchTerm = searchTerm.toLowerCase().trim();
+  
   const filteredBooks = books.filter((book) => {
     const searchMatch =
       book.title.toLowerCase().includes(normalizedSearchTerm) ||
