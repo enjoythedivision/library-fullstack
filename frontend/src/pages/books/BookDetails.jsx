@@ -114,26 +114,25 @@ export default function BookDetails({
               ) : (
                 <p className="page-note">Borrowed by another user.</p>
               )}
-              <button
-                type="button"
-                className="button button-secondary book-favorite-button"
-                onClick={() => {
-                  if (isFavorite) {
-                    handleRemoveFavorite(book.id);
-                  } else {
-                    handleAddFavorite(book.id);
-                  }
-                }}
-              >
-                <Heart
-                  size={22}
-                  strokeWidth={1.8}
-                  fill={isFavorite ? "currentColor" : "none"}
-                />
-              </button>
+              {user && (
+                <button
+                  type="button"
+                  className="button button-secondary book-favorite-button"
+                  aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                  onClick={() => isFavorite
+                    ? handleRemoveFavorite(book.id)
+                    : handleAddFavorite(book.id)}
+                >
+                  <Heart
+                    size={22}
+                    strokeWidth={1.8}
+                    fill={isFavorite ? "currentColor" : "none"}
+                  />
+                </button>
+              )}
             </div>
 
-            {(actionError || favoritesError) && (
+            {user && (actionError || favoritesError) && (
               <p className="feedback feedback-error" role="alert">
                 {actionError || favoritesError}
               </p>

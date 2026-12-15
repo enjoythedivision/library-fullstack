@@ -10,6 +10,12 @@ export default function Login({ fetchCurrentUser, refreshBooks }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
+  function fillDemo(email, password) {
+    setEmail(email);
+    setPassword(password);
+    setError("");
+  }
+
   async function handleLogin(event) {
     event.preventDefault();
     if (isSubmitting) return;
@@ -34,6 +40,24 @@ export default function Login({ fetchCurrentUser, refreshBooks }) {
       <div className="form-card auth-card">
         <h1 className="form-title">Sign in</h1>
         <p className="page-note">Sign in to borrow and return books.</p>
+        <div className="demo-accounts">
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={isSubmitting}
+            onClick={() => fillDemo("reader2@example.com", "LibraryTest2!")}
+          >
+            Try as Reader
+          </button>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={isSubmitting}
+            onClick={() => fillDemo("localadmin@example.com", "LibraryAdmin2026!")}
+          >
+            Try as Admin
+          </button>
+        </div>
         <form className="form-fields" onSubmit={handleLogin}>
           <div className="field">
             <label className="field-label" htmlFor="login-email">Email address</label>
