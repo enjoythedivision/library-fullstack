@@ -45,7 +45,7 @@ export default function Login({ fetchCurrentUser, refreshBooks }) {
             type="button"
             className="button button-secondary"
             disabled={isSubmitting}
-            onClick={() => fillDemo("reader2@example.com", "LibraryTest2!")}
+            onClick={() => fillDemo("reader1@example.com", "LibraryTest1!")}
           >
             Try as Reader
           </button>
